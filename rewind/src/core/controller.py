@@ -68,14 +68,14 @@ class RewindController:
         return self._store
     
     def get_rewind_dir(self) -> Path:
-        """Get the .agent/rewind directory path.
+        """Get the .agents/rewind directory path.
         
         Returns:
-            Path to .agent/rewind directory (project-local or global)
+            Path to .agents/rewind directory (project-local or global)
         """
         if self.config.storage_mode == StorageMode.GLOBAL:
             return get_global_rewind_dir()
-        return self.project_root / ".agent" / "rewind"
+        return self.project_root / ".agents" / "rewind"
     
     def get_checkpoints_dir(self) -> Path:
         """Get the checkpoints storage directory.
@@ -134,7 +134,7 @@ class RewindController:
             Result dictionary with success status
         """
         try:
-            # Create .agent/rewind directory
+            # Create .agents/rewind directory
             rewind_dir = self.get_rewind_dir()
             rewind_dir.mkdir(parents=True, exist_ok=True)
             
@@ -215,7 +215,7 @@ class RewindController:
                     )
                     has_transcript = True
                     forkable_transcript = {
-                        "agent": snapshot.agent,
+                        "agent": snapshot.agents,
                         "original_path": snapshot.original_path,
                         "snapshot": snapshot.snapshot_relpath,
                         "cursor": {

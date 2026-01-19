@@ -11,7 +11,7 @@ __pycache__/
 test-checkpoint-demo/
 
 # Runtime checkpoint data
-.agent/
+.agents/
 
 # Backup files
 *.backup.*

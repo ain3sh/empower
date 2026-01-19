@@ -44,7 +44,7 @@ This spec formalizes those into a clean adapter layer.
 ### Core contract (agent-agnostic)
 Introduce two internal data structures that everything outside the adapter layer consumes.
 
-1) **AgentContext** (persisted to `.agent/rewind/session.json`):
+1) **AgentContext** (persisted to `.agents/rewind/session.json`):
 - `agent_kind: str` (e.g. `"claude"`, `"droid"`, `"unknown"`)
 - `project_root: str | None`
 - `cwd: str | None` (observed working dir; not necessarily repo root)

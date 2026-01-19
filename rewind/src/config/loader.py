@@ -66,7 +66,7 @@ class ConfigLoader:
         """Load configuration from all sources.
         
         Priority (highest to lowest):
-        1. Project-local config (.agent/rewind/config.json)
+        1. Project-local config (.agents/rewind/config.json)
         2. Global config (~/.rewind/config.json)
         3. Default values
         
@@ -83,7 +83,7 @@ class ConfigLoader:
         
         # Load project config (overrides global)
         if self.project_root:
-            project_config_path = self.project_root / ".agent" / "rewind" / "config.json"
+            project_config_path = self.project_root / ".agents" / "rewind" / "config.json"
             if project_config_path.exists():
                 project_data = safe_json_load(project_config_path, {})
                 merged = self._deep_merge(merged, project_data)
@@ -194,7 +194,7 @@ class ConfigLoader:
         else:
             if not self.project_root:
                 raise ValueError("No project root set for project-scope config")
-            config_path = self.project_root / ".agent" / "rewind" / "config.json"
+            config_path = self.project_root / ".agents" / "rewind" / "config.json"
         
         config_path.parent.mkdir(parents=True, exist_ok=True)
         with open(config_path, "w") as f:

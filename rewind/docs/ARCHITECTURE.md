@@ -73,18 +73,18 @@ and links:
 ### Project-local runtime state
 Rewind runtime state lives in the project as:
 
-- `.agent/rewind/`
+- `.agents/rewind/`
 
 Key files:
 
-- `.agent/rewind/checkpoints/<checkpoint>/`
-- `.agent/rewind/session.json` (best-effort: agent + transcript_path + session_id + env_file)
-- `.agent/rewind/restore-history.json` (best-effort history of restores)
+- `.agents/rewind/checkpoints/<checkpoint>/`
+- `.agents/rewind/session.json` (best-effort: agent + transcript_path + session_id + env_file)
+- `.agents/rewind/restore-history.json` (best-effort history of restores)
 
 ## Checkpoint structure
 
 ```
-.agent/rewind/checkpoints/<checkpoint>/
+.agents/rewind/checkpoints/<checkpoint>/
   snapshot.tar.gz
   metadata.json
   transcript.jsonl.gz          # present when chat captured
@@ -157,7 +157,7 @@ Hooks run `~/.rewind/system/smart-checkpoint <action>` which calls `python3 -m s
 Hook responsibilities:
 
 - Decide whether to checkpoint for an event.
-- Persist `.agent/rewind/session.json` with `transcript_path` and `session_id`.
+- Persist `.agents/rewind/session.json` with `transcript_path` and `session_id`.
 - On `SessionStart`, if the agent provides an env-file path, append `REWIND_*` exports so later commands can discover context.
 - On `SessionStart`, best-effort append an expanded `PATH` that prepends `~/.local/bin` (some agents parse env-files rather than shell-sourcing them).
 - Stay non-blocking: checkpoint failure should not break the agent.

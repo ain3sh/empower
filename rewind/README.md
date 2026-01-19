@@ -70,7 +70,7 @@ To rewrite the current transcript in-place (destructive), use:
 rewind back <n> --in-place
 ```
 
-This always writes a safety backup to `.agent/rewind/transcript-backup/`.
+This always writes a safety backup to `.agents/rewind/transcript-backup/`.
 
 ## Docs
 

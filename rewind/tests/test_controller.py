@@ -38,7 +38,7 @@ class TestRewindController:
         
         assert result["success"]
         assert result["storageMode"] == "project"
-        assert (temp_project / ".agent" / "rewind").exists()
+        assert (temp_project / ".agents" / "rewind").exists()
     
     def test_init_global_mode(self, controller, temp_project):
         """Test initializing in global mode."""

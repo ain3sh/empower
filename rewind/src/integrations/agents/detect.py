@@ -66,8 +66,8 @@ def select_profile(
     env: Mapping[str, str] | None = None,
 ) -> AgentProfile | None:
     env = env or os.environ
-    if overrides and overrides.agent:
-        wanted = overrides.agent.strip().lower()
+    if overrides and overrides.agents:
+        wanted = overrides.agents.strip().lower()
         for p in profiles:
             if p.id.lower() == wanted:
                 return p

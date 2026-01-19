@@ -50,14 +50,14 @@ def main() -> int:
         controller.save_session_info(
             transcript_path=agent_context.transcript_path,
             session_id=agent_context.session_id,
-            agent=agent_context.agent,
+            agent=agent_context.agents,
             env_file=agent_context.env_file,
         )
 
         # Write env vars immediately on SessionStart (best-effort)
         if hook_input.hook_event_name == "SessionStart" and agent_context.env_file:
             exports = {
-                "REWIND_AGENT_KIND": agent_context.agent,
+                "REWIND_AGENT_KIND": agent_context.agents,
                 "REWIND_PROJECT_ROOT": str(project_root),
             }
             if agent_context.transcript_path:

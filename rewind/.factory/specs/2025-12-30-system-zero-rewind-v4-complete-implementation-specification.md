@@ -24,7 +24,7 @@ Rewind is an automatic checkpointing system for AI coding agents (Claude Code, D
 |------|----------|
 | **System install** | `~/.rewind/system/` |
 | **Global config** | `~/.rewind/config.json` |
-| **Project checkpoints** | `.agent/rewind/` (in project root) |
+| **Project checkpoints** | `.agents/rewind/` (in project root) |
 | **Global checkpoints** | `~/.rewind/storage/<project-hash>/` |
 
 ### Session Files (Source of Truth)
@@ -93,9 +93,9 @@ rewind/
     └── rewind-checkpoint-ignore.json
 ```
 
-### Project Checkpoint Structure (`.agent/rewind/`)
+### Project Checkpoint Structure (`.agents/rewind/`)
 ```
-.agent/rewind/
+.agents/rewind/
 ├── config.json                        # Project-specific config
 ├── session.json                       # Current session info (transcript_path, etc.)
 ├── hook-state.json                    # Anti-spam state
@@ -130,12 +130,12 @@ Shell shim calls: `python3 -m src.hooks <action>`
 |-------|--------|----------|
 | `SessionStart` (startup) | `session-start` | Store `transcript_path` in `session.json`, create initial checkpoint |
 | `PreToolUse` (Edit\|Write\|MultiEdit\|Create) | `pre-tool-use` | Create code checkpoint (with anti-spam) |
-| `PostToolUse` (any) | `post-tool-use` | **Warn if `.agent/rewind/` doesn't exist** |
+| `PostToolUse` (any) | `post-tool-use` | **Warn if `.agents/rewind/` doesn't exist** |
 | `Stop` | `stop` | Create final checkpoint (aggressive tier) |
 
 ### Anti-Spam
 - Configurable minimum interval between checkpoints (default: 30s for balanced)
-- State persisted in `.agent/rewind/hook-state.json`
+- State persisted in `.agents/rewind/hook-state.json`
 
 ---
 
@@ -156,7 +156,7 @@ Shell shim calls: `python3 -m src.hooks <action>`
 ```
 1. Hook receives: { transcript_path, session_id, source, ... }
 2. Only act on source="startup"
-3. Store session info → .agent/rewind/session.json:
+3. Store session info → .agents/rewind/session.json:
    {
      "transcript_path": "/home/user/.factory/sessions/.../abc.jsonl",
      "session_id": "abc",
@@ -172,11 +172,11 @@ Shell shim calls: `python3 -m src.hooks <action>`
 
 ### `rewind restore <checkpoint>` (user-initiated, external shell)
 ```
-1. Read .agent/rewind/session.json to get transcript_path
+1. Read .agents/rewind/session.json to get transcript_path
 2. Backup current state:
    - Code: Create backup checkpoint
    - Transcript: Copy to transcript-backup/<timestamp>.jsonl
-3. Record restore in .agent/rewind/restore-history.json:
+3. Record restore in .agents/rewind/restore-history.json:
    {
      "timestamp": "...",
      "checkpoint": "<name>",
@@ -190,7 +190,7 @@ Shell shim calls: `python3 -m src.hooks <action>`
 
 ### `rewind undo-restore` (undo the last restore)
 ```
-1. Read .agent/rewind/restore-history.json
+1. Read .agents/rewind/restore-history.json
 2. Restore code from backup checkpoint
 3. Restore transcript from transcript-backup/
 4. Clear restore history entry
@@ -279,9 +279,9 @@ Each tier file contains **both** runtime config and hook registration:
 - Restore requires user to reload session (expected behavior)
 
 ### PostToolUse Warning
-If `.agent/rewind/` doesn't exist when a file-modifying tool runs:
+If `.agents/rewind/` doesn't exist when a file-modifying tool runs:
 ```python
-print("[rewind] Warning: No .agent/rewind/ found. Run 'rewind init' first.", file=sys.stderr)
+print("[rewind] Warning: No .agents/rewind/ found. Run 'rewind init' first.", file=sys.stderr)
 # Exit 0 - don't block, just warn
 ```
 

@@ -227,7 +227,7 @@ def cmd_rewrite_chat(args: argparse.Namespace, controller: RewindController) -> 
         return 1
 
     print("This will rewrite your current agent transcript in-place.")
-    print("A backup will be written to `.agent/rewind/transcript-backup/`.\n")
+    print("A backup will be written to `.agents/rewind/transcript-backup/`.\n")
     typed = input("Type REWRITE to continue: ").strip()
     if typed != "REWRITE":
         print("Canceled.")

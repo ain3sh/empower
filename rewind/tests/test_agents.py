@@ -21,9 +21,9 @@ def test_detects_claude_from_transcript_path(tmp_path: Path):
     }
 
     envelope, ctx, profile, overrides = resolve_context_and_envelope(payload, env=env)
-    assert overrides.agent is None
+    assert overrides.agents is None
     assert profile is not None
-    assert ctx.agent == "claude"
+    assert ctx.agents == "claude"
     assert envelope.hook_event_name == "SessionStart"
     assert ctx.env_file == env["CLAUDE_ENV_FILE"]
 
@@ -44,7 +44,7 @@ def test_detects_droid_from_transcript_path(tmp_path: Path):
 
     envelope, ctx, profile, _overrides = resolve_context_and_envelope(payload, env=env)
     assert profile is not None
-    assert ctx.agent == "droid"
+    assert ctx.agents == "droid"
     assert ctx.env_file == env["CLAUDE_ENV_FILE"]
 
 
@@ -64,9 +64,9 @@ def test_config_override_forces_agent(tmp_path: Path, monkeypatch):
     env = {"CLAUDE_PROJECT_DIR": str(tmp_path)}
 
     _envelope, ctx, profile, overrides = resolve_context_and_envelope(payload, env=env)
-    assert overrides.agent == "droid"
+    assert overrides.agents == "droid"
     assert profile is not None
-    assert ctx.agent == "droid"
+    assert ctx.agents == "droid"
 
 
 def test_config_override_transcript_path(tmp_path: Path):

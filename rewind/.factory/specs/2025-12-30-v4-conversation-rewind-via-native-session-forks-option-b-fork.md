@@ -125,7 +125,7 @@ This aligns with your desired “always go back to un-rewinded version” with m
 - `--code-only` / `--context-only` preserved.
 
 ## Convenience
-- `rewind forks list` (optional): list fork sessions created by rewind (tracked in `.agent/rewind/restore-history.json`).
+- `rewind forks list` (optional): list fork sessions created by rewind (tracked in `.agents/rewind/restore-history.json`).
 - `rewind forks show <id>` (optional): print fork path.
 
 We don’t need complex branch refs because the agent already provides a UI.
@@ -134,7 +134,7 @@ We don’t need complex branch refs because the agent already provides a UI.
 
 # Hook adjustments (minimal but important)
 - Fix hook entry to load tier from config (not hardcoded balanced).
-- Always write/update `.agent/rewind/session.json` from hook input (`transcript_path`, `session_id`, agent detect).
+- Always write/update `.agents/rewind/session.json` from hook input (`transcript_path`, `session_id`, agent detect).
 - Keep hooks non-blocking; no stdout except SessionStart context injection.
 
 ---

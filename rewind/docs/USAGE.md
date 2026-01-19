@@ -94,7 +94,7 @@ rewind back 1 --in-place
 
 Rewind will write a safety backup to:
 
-- `.agent/rewind/transcript-backup/`
+- `.agents/rewind/transcript-backup/`
 
 The legacy `rewind rewrite-chat <selector>` still exists, but `rewind back <n> --in-place` is the preferred interface.
 

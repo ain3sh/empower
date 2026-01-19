@@ -36,7 +36,7 @@ It then executes and prints the single most important next action:
 ### 2) `rewind save [message…]`
 Manual checkpoint. No flags.
 - If running in hook context, transcript is known.
-- If running outside, uses `.agent/rewind/session.json` and, if absent, still saves code.
+- If running outside, uses `.agents/rewind/session.json` and, if absent, still saves code.
 
 ### 3) `rewind jump [selector]`
 Non-interactive “I already know what I want” escape hatch.
@@ -69,7 +69,7 @@ Safe garbage collection.
 ### `rewind rewrite-chat [selector]`
 The destructive in-place transcript rewrite.
 - Always requires a typed confirmation string, e.g. `REWRITE`.
-- Writes backup to `.agent/rewind/transcript-backup/`.
+- Writes backup to `.agents/rewind/transcript-backup/`.
 
 Rationale: keep power but remove accidental usage.
 

@@ -28,7 +28,7 @@ def load_merged_config(project_root: Path | None) -> dict[str, Any]:
             merged = _deep_merge(merged, global_data)
 
     if project_root:
-        project_path = project_root / ".agent" / "rewind" / "config.json"
+        project_path = project_root / ".agents" / "rewind" / "config.json"
         if project_path.exists():
             project_data = safe_json_load(project_path, {})
             if isinstance(project_data, dict):

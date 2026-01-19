@@ -11,7 +11,7 @@ Add a non-interactive, blazing-fast CLI path to rewind the last **N user prompts
   - Also restore code to the nearest checkpoint **at or before** the computed chat boundary.
 - `--in-place`
   - Rewrite the current transcript in-place to the boundary.
-  - Always creates a safety backup under `.agent/rewind/transcript-backup/`.
+  - Always creates a safety backup under `.agents/rewind/transcript-backup/`.
 - `--copy` (best-effort, optional)
   - Attempts to copy the reverted prompt(s) to clipboard; falls back to printing prompts.
 
@@ -37,7 +37,7 @@ Add a non-interactive, blazing-fast CLI path to rewind the last **N user prompts
 
 ## Fast Path Implementation Strategy (Tail-scan + cursor match)
 ### 1) Discover transcript path + context
-- Primary: load `.agent/rewind/session.json` (already persisted by hooks) to get `transcript_path`, `session_id`, `agent`.
+- Primary: load `.agents/rewind/session.json` (already persisted by hooks) to get `transcript_path`, `session_id`, `agent`.
 - Optional improvement (if present): allow env overrides (e.g. `REWIND_TRANSCRIPT_PATH`, `REWIND_PROJECT_ROOT`) but keep defaults simple.
 
 ### 2) Tail-scan transcript to find boundary and prompts
@@ -55,7 +55,7 @@ Add transcript operations that avoid full re-parse:
   - Create fork file next to current transcript.
   - Rewrite title prefix only if current agent schema allows it (reuse existing gating logic).
   - Copy bytes `[0:boundary_offset)` efficiently (stream copy).
-- `rewrite_in_place_at_offset(..., backup_dir=.agent/rewind/transcript-backup/)`:
+- `rewrite_in_place_at_offset(..., backup_dir=.agents/rewind/transcript-backup/)`:
   - Write a backup copy first.
   - Atomically replace the transcript with the truncated content.
 

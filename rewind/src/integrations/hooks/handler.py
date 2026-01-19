@@ -32,7 +32,7 @@ class HookHandler:
     CHECKPOINT_TOOLS = {"Create", "Edit", "MultiEdit", "NotebookEdit"}
     
     # State file for anti-spam
-    STATE_FILE = ".agent/rewind/hook-state.json"
+    STATE_FILE = ".agents/rewind/hook-state.json"
     
     def __init__(self, controller: RewindController, tier_config: TierConfig | None = None):
         """Initialize hook handler.

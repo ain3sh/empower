@@ -1,7 +1,7 @@
 {
   "ignorePatterns": [
     ".git",
-    ".agent",
+    ".agents",
     ".claude",
     ".factory",
     "node_modules",

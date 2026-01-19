@@ -12,7 +12,7 @@ from typing import Literal
 
 class StorageMode(str, Enum):
     """Where checkpoints are stored."""
-    PROJECT = "project"  # .agent/rewind/ in project root
+    PROJECT = "project"  # .agents/rewind/ in project root
     GLOBAL = "global"    # ~/.rewind/storage/
 
 
@@ -81,7 +81,7 @@ class IgnoreConfig:
     """Patterns for files to ignore during checkpointing."""
     patterns: list[str] = field(default_factory=lambda: [
         ".git",
-        ".agent",
+        ".agents",
         ".claude",
         ".factory",
         "node_modules",
